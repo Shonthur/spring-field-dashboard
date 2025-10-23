@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Dashboard | Springfield School</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+  /* Modal custom styles */
+  .modal-content {
+    border-radius: 1.2rem;
+    box-shadow: 0 8px 32px rgba(153,27,27,0.15);
+    border: none;
+    background: linear-gradient(135deg, #fff, #fee2e2 100%);
+  }
+  .modal-header {
+    border-bottom: none;
+    background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%);
+    color: #fff;
+    border-top-left-radius: 1.2rem;
+    border-top-right-radius: 1.2rem;
+    box-shadow: 0 2px 8px rgba(220,38,38,0.08);
+  }
+  .modal-title {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .modal-body {
+    padding: 2rem 1.5rem;
+    background: linear-gradient(135deg, #fff, #fee2e2 100%);
+    border-bottom-left-radius: 1.2rem;
+    border-bottom-right-radius: 1.2rem;
+  }
+  .modal .form-control, .modal .form-label {
+    font-size: 1.08rem;
+  }
+  .modal .list-group-item {
+    border-radius: 0.7rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #fecaca;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+  }
+  .modal .list-group-item-action:hover {
+    background: #dc2626;
+    color: #fff;
+  }
+  .modal .btn-green {
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: 0.7rem;
+    box-shadow: 0 2px 8px rgba(220,38,38,0.08);
+    transition: background 0.2s, color 0.2s;
+  }
+  .modal .btn-green:hover {
+    background: #991b1b;
+    color: #fff;
+  }
+  @media (max-width: 575.98px) {
+    .modal-dialog {
+      max-width: 98vw;
+      margin: 0.5rem auto;
+    }
+    .modal-body {
+      padding: 1rem 0.5rem;
+    }
+    .modal-header {
+      padding: 1rem 0.5rem;
+    }
+  }
+    body {
+      background: #fff8f8;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      color: #fff;
+      min-height: 100vh;
+      width: 250px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 2rem 1rem 1rem 1rem;
+      box-shadow: 2px 0 12px rgba(153, 27, 27, 0.1);
+      z-index: 1000;
+      transition: transform 0.3s ease;
+    }
+    .sidebar.collapsed {
+      transform: translateX(-260px);
+    }
+    .sidebar h3 {
+      color: white;
+      margin-bottom: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #fff5f5;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.7rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: white;
+      color: #991b1b;
+    }
+    .main {
+      margin-left: 250px;
+      padding: 2rem;
+      transition: margin-left 0.3s ease;
+    }
+    .main.collapsed {
+      margin-left: 0;
+    }
+    .sidebar-toggle {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 1100;
+      background: #991b1b;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      width: 44px;
+      height: 44px;
+      font-size: 1.5rem;
+      box-shadow: 0 2px 8px rgba(153, 27, 27, 0.2);
+      display: block;
+      transition: all 0.3s ease;
+    }
+    .sidebar-toggle:hover {
+      background: #fff;
+      color: #991b1b;
+      border: 2px solid #991b1b;
+      transform: rotate(90deg);
+    }
+    .card {
+      border-radius: 1rem;
+      border: none;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(153, 27, 27, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(153, 27, 27, 0.2);
+    }
+    .card i {
+      font-size: 2rem;
+      color: #dc2626;
+    }
+    @media (max-width: 991.98px) {
+      .sidebar {
+        transform: translateX(-260px);
+      }
+      .sidebar.show {
+        transform: translateX(0);
+      }
+      .main {
+        margin-left: 0;
+      }
+      .main.shifted {
+        margin-left: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="sidebar-toggle" id="sidebarToggle"><i class="fa fa-bars"></i></button>
+  <div class="sidebar" id="sidebar">
+    <h3>Teacher Panel</h3>
+    <a href="#" class="active"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="#" id="sidebarClasses"><i class="fa fa-chalkboard-teacher"></i> My Classes</a>
+    <a href="#" id="sidebarAttendance"><i class="fa fa-clipboard-list"></i> Attendance</a>
+    <a href="#" id="sidebarResults"><i class="fa fa-graduation-cap"></i> Results Entry</a>
+    <a href="#" id="sidebarConnect"><i class="fa fa-comments"></i> Connect with Students</a>
+    <a href="#" id="sidebarProfile"><i class="fa fa-user"></i> Profile</a>
+    <a href="#" id="sidebarLogout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <!-- Logout Modal (no header, white background, confirmation message, two buttons) -->
+  <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content" style="background:#fff;">
+        <div class="modal-body text-center" style="border-radius:1.2rem;">
+          <p class="mb-4" style="font-size:1.15rem;font-weight:500;">Are you sure you want to logout?</p>
+          <div class="d-flex justify-content-center gap-3">
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-danger px-4" id="confirmLogoutBtn">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main" id="mainContent">
+    <h2 class="mb-4 text-danger fw-bold">Welcome, King Arthur</h2>
+    <div class="row g-4">
+      <div class="col-md-4 col-12">
+        <div class="card p-3 text-center">
+          <i class="fa fa-chalkboard-teacher mb-2"></i>
+          <h5>My Classes</h5>
+          <p class="text-muted">4 Active Classes</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-12">
+        <div class="card p-3 text-center">
+          <i class="fa fa-clipboard-list mb-2"></i>
+          <h5>Attendance</h5>
+          <p class="text-muted">2 Records Pending</p>
+        </div>
+      </div>
+      <div class="col-md-4 col-12">
+        <div class="card p-3 text-center">
+          <i class="fa fa-graduation-cap mb-2"></i>
+          <h5>Mark Entry</h5>
+          <p class="text-muted">Update Results</p>
+        </div>
+      </div>
+    </div>
+    <!-- Weekly Teacher's Timetable -->
+    <div class="mt-5">
+      <h4 class="mb-3 text-danger fw-bold">Weekly Timetable</h4>
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+          <thead class="table-danger">
+            <tr>
+              <th>Day</th>
+              <th>8:00 - 9:00</th>
+              <th>9:00 - 10:00</th>
+              <th>Break (10:00 - 11:00)</th>
+              <th>11:00 - 12:00</th>
+              <th>12:00 - 1:00</th>
+              <th>Lunch (1:00 - 2:00)</th>
+              <th>2:00 - 3:00</th>
+              <th>3:00 - 4:00</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monday</td>
+              <td>Math<br><span class="text-muted small">Class 7A</span></td>
+              <td>English<br><span class="text-muted small">Class 8B</span></td>
+              <td rowspan="5" class="table-secondary align-middle text-center">Break</td>
+              <td>Science<br><span class="text-muted small">Class 7A</span></td>
+              <td>History<br><span class="text-muted small">Class 8B</span></td>
+              <td rowspan="5" class="table-secondary align-middle text-center">Lunch</td>
+              <td>ICT<br><span class="text-muted small">Class 7A</span></td>
+              <td>Art<br><span class="text-muted small">Class 8B</span></td>
+            </tr>
+            <tr>
+              <td>Tuesday</td>
+              <td>English<br><span class="text-muted small">Class 7A</span></td>
+              <td>Math<br><span class="text-muted small">Class 8B</span></td>
+              <td>Geography<br><span class="text-muted small">Class 7A</span></td>
+              <td>Science<br><span class="text-muted small">Class 8B</span></td>
+              <td>ICT<br><span class="text-muted small">Class 8B</span></td>
+              <td>Music<br><span class="text-muted small">Class 7A</span></td>
+            </tr>
+            <tr>
+              <td>Wednesday</td>
+              <td>Science<br><span class="text-muted small">Class 7A</span></td>
+              <td>Math<br><span class="text-muted small">Class 8B</span></td>
+              <td>English<br><span class="text-muted small">Class 7A</span></td>
+              <td>Physical Ed.<br><span class="text-muted small">Class 8B</span></td>
+              <td>ICT<br><span class="text-muted small">Class 7A</span></td>
+              <td>Drama<br><span class="text-muted small">Class 8B</span></td>
+            </tr>
+            <tr>
+              <td>Thursday</td>
+              <td>History<br><span class="text-muted small">Class 7A</span></td>
+              <td>Math<br><span class="text-muted small">Class 8B</span></td>
+              <td>Science<br><span class="text-muted small">Class 7A</span></td>
+              <td>English<br><span class="text-muted small">Class 8B</span></td>
+              <td>ICT<br><span class="text-muted small">Class 8B</span></td>
+              <td>French<br><span class="text-muted small">Class 7A</span></td>
+            </tr>
+            <tr>
+              <td>Friday</td>
+              <td>Geography<br><span class="text-muted small">Class 7A</span></td>
+              <td>Math<br><span class="text-muted small">Class 8B</span></td>
+              <td>Science<br><span class="text-muted small">Class 7A</span></td>
+              <td>English<br><span class="text-muted small">Class 8B</span></td>
+              <td>ICT<br><span class="text-muted small">Class 7A</span></td>
+              <td>Debate<br><span class="text-muted small">Class 8B</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attendance Modal -->
+  <!-- Results Entry Modal -->
+  <!-- Profile Modal -->
+  <!-- Connect with Students Modal -->
+  <!-- My Classes Modal -->
+  <div class="modal fade" id="classesModal" tabindex="-1" aria-labelledby="classesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="classesModalLabel">My Classes</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="classesListSection">
+            <h6>Select a Class:</h6>
+            <div class="list-group mb-3" id="classesList"></div>
+          </div>
+          <div id="classActionsSection" style="display:none;">
+            <h6 id="selectedClassActionsTitle"></h6>
+            <div class="list-group mb-3" id="classActionsList"></div>
+            <button type="button" class="btn btn-secondary" onclick="backToClassesList()">Back to Classes</button>
+          </div>
+          <div id="classAnnouncementSection" style="display:none;">
+            <h6 id="announcementClassTitle"></h6>
+            <form id="announcementForm">
+              <div class="mb-3">
+                <label for="announcementText" class="form-label">Announcement</label>
+                <textarea class="form-control" id="announcementText" rows="3" placeholder="Type your announcement..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-green">Send Announcement</button>
+              <button type="button" class="btn btn-secondary ms-2" onclick="backToClassActions()">Back to Actions</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="connectModal" tabindex="-1" aria-labelledby="connectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="connectModalLabel">Connect with Students</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="connectStudentListSection">
+            <h6>Select a Student to Message:</h6>
+            <div class="list-group mb-3" id="connectStudentList"></div>
+          </div>
+          <div id="connectMessageSection" style="display:none;">
+            <h6 id="connectSelectedStudentTitle"></h6>
+            <form id="connectForm">
+              <div class="mb-3">
+                <label for="connectMessage" class="form-label">Message</label>
+                <textarea class="form-control" id="connectMessage" rows="3" placeholder="Type your message..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-green">Send Message</button>
+              <button type="button" class="btn btn-secondary ms-2" onclick="backToConnectStudents()">Back to Students</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="profileModalLabel">Profile Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="profileForm">
+            <div class="mb-3 text-center">
+              <img src="profile.jpg" class="rounded-circle mb-2" alt="Profile Picture" style="width: 100px; height: 100px;">
+              <h5 class="fw-bold">King Arthur</h5>
+              <p class="text-muted">Mathematics & Science Teacher</p>
+            </div>
+            <div class="mb-3">
+              <label for="profileEmail" class="form-label">Email</label>
+              <input type="email" class="form-control" id="profileEmail" value="www.arthurshon@gmail.com">
+            </div>
+            <div class="mb-3">
+              <label for="profilePhone" class="form-label">Phone</label>
+              <input type="text" class="form-control" id="profilePhone" value="+256 745 652 778">
+            </div>
+            <div class="mb-3">
+              <label for="profileAddress" class="form-label">Address</label>
+              <input type="text" class="form-control" id="profileAddress" value="Kyengera, @ Total petrol station">
+            </div>
+            <div class="mb-3">
+              <label for="profileSubjects" class="form-label">Subjects</label>
+              <input type="text" class="form-control" id="profileSubjects" value="Mathematics, Science">
+            </div>
+            <div class="mb-3">
+              <label for="profileClasses" class="form-label">Assigned Classes</label>
+              <input type="text" class="form-control" id="profileClasses" value="7A, 8B">
+            </div>
+            <button type="submit" class="btn btn-green">Save Changes</button>
+            <!-- Only one Save Changes button needed -->
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="resultsModal" tabindex="-1" aria-labelledby="resultsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="resultsModalLabel">Enter Student Marks</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="resultsClassListSection">
+            <h6>Select a Class:</h6>
+            <div class="list-group mb-3" id="resultsClassList"></div>
+          </div>
+          <div id="resultsStudentListSection" style="display:none;">
+            <h6 id="resultsSelectedClassTitle"></h6>
+            <div class="list-group mb-3" id="resultsStudentList"></div>
+            <button type="button" class="btn btn-secondary" onclick="backToResultsClasses()">Back to Classes</button>
+          </div>
+          <div id="subjectMarksSection" style="display:none;">
+            <h6 id="selectedStudentTitle"></h6>
+            <form id="marksForm">
+              <div class="list-group" id="subjectMarksList"></div>
+              <button type="submit" class="btn btn-green mt-3">Submit Marks</button>
+              <button type="button" class="btn btn-secondary mt-3 ms-2" onclick="backToResultsStudents()">Back to Students</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="attendanceModal" tabindex="-1" aria-labelledby="attendanceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="attendanceModalLabel">Take Attendance</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="classListSection">
+            <h6>Select a Class:</h6>
+            <div class="list-group mb-3">
+              <button type="button" class="list-group-item list-group-item-action" onclick="showStudents('7A')">Class 7A</button>
+              <button type="button" class="list-group-item list-group-item-action" onclick="showStudents('8B')">Class 8B</button>
+              <button type="button" class="list-group-item list-group-item-action" onclick="showStudents('9C')">Class 9C</button>
+              <button type="button" class="list-group-item list-group-item-action" onclick="showStudents('10D')">Class 10D</button>
+            </div>
+          </div>
+          <div id="studentListSection" style="display:none;">
+            <h6 id="selectedClassTitle"></h6>
+            <form id="attendanceForm">
+              <div class="list-group" id="studentList"></div>
+              <button type="submit" class="btn btn-green mt-3">Submit Attendance</button>
+              <!-- Only one Submit Attendance button needed -->
+              <button type="button" class="btn btn-secondary mt-3 ms-2" onclick="backToClasses()">Back to Classes</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (required for modal) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Global students array for all modals
+    const students = [
+      'Silvester Ssekidde', 'Brian Kyeyune', 'Cynthia Nanyonjo', 'David Kabuye',
+      'Emily Agasha', 'Frank Mukasa', 'Grace Magezi', 'Henry Ssebuufu',
+      'Jesca Nassaazi', 'Rahmah Mayanja', 'Kelly Kato', 'Lumu Liam George',
+      'Barbra Kakande', 'Allan Okello', 'Olivia Mwesigwa', 'Magembe Paul'
+    ];
+    // My Classes Modal Logic
+    const classesModal = new bootstrap.Modal(document.getElementById('classesModal'));
+    const sidebarClasses = document.getElementById('sidebarClasses');
+    const classesListSection = document.getElementById('classesListSection');
+    const classesList = document.getElementById('classesList');
+    const classActionsSection = document.getElementById('classActionsSection');
+    const selectedClassActionsTitle = document.getElementById('selectedClassActionsTitle');
+    const classActionsList = document.getElementById('classActionsList');
+    const classAnnouncementSection = document.getElementById('classAnnouncementSection');
+    const announcementClassTitle = document.getElementById('announcementClassTitle');
+    const announcementForm = document.getElementById('announcementForm');
+    const announcementText = document.getElementById('announcementText');
+
+    const allClasses = ['7A', '8B', '9C', '10D'];
+    const classActions = [
+      { name: 'Make Class Announcement', handler: 'makeAnnouncement' },
+      { name: 'View Students', handler: 'viewStudents' },
+      { name: 'View Timetable', handler: 'viewTimetable' },
+      { name: 'Upload Materials', handler: 'uploadMaterials' }
+    ];
+
+    sidebarClasses.addEventListener('click', function(e) {
+      e.preventDefault();
+      classesListSection.style.display = '';
+      classActionsSection.style.display = 'none';
+      classAnnouncementSection.style.display = 'none';
+      classesList.innerHTML = '';
+      allClasses.forEach(cls => {
+        classesList.innerHTML += `<button type='button' class='list-group-item list-group-item-action' onclick="showClassActions('${cls}')">Class ${cls}</button>`;
+      });
+      classesModal.show();
+    });
+
+    window.showClassActions = function(className) {
+      selectedClassActionsTitle.textContent = `Actions for Class ${className}`;
+      classActionsList.innerHTML = '';
+      classActions.forEach(action => {
+        classActionsList.innerHTML += `<button type='button' class='list-group-item list-group-item-action' onclick="handleClassAction('${action.handler}', '${className}')">${action.name}</button>`;
+      });
+      classesListSection.style.display = 'none';
+      classActionsSection.style.display = '';
+      classAnnouncementSection.style.display = 'none';
+    }
+
+    window.handleClassAction = function(action, className) {
+      if (action === 'makeAnnouncement') {
+        announcementClassTitle.textContent = `Announcement for Class ${className}`;
+        announcementText.value = '';
+        classActionsSection.style.display = 'none';
+        classAnnouncementSection.style.display = '';
+      } else {
+        alert(action.replace(/([A-Z])/g, ' $1').trim() + ' for Class ' + className);
+      }
+    }
+
+    window.backToClassesList = function() {
+      classesListSection.style.display = '';
+      classActionsSection.style.display = 'none';
+      classAnnouncementSection.style.display = 'none';
+    }
+
+    window.backToClassActions = function() {
+      classActionsSection.style.display = '';
+      classAnnouncementSection.style.display = 'none';
+    }
+
+    announcementForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      classesModal.hide();
+      alert('Announcement sent!');
+    });
+    // Connect with Students Modal Logic
+    const connectModal = new bootstrap.Modal(document.getElementById('connectModal'));
+    const sidebarConnect = document.getElementById('sidebarConnect');
+    const connectStudentListSection = document.getElementById('connectStudentListSection');
+    const connectStudentList = document.getElementById('connectStudentList');
+    const connectMessageSection = document.getElementById('connectMessageSection');
+    const connectSelectedStudentTitle = document.getElementById('connectSelectedStudentTitle');
+    const connectForm = document.getElementById('connectForm');
+    const connectMessage = document.getElementById('connectMessage');
+
+    sidebarConnect.addEventListener('click', function(e) {
+      e.preventDefault();
+      connectStudentListSection.style.display = '';
+      connectMessageSection.style.display = 'none';
+      connectStudentList.innerHTML = '';
+      students.forEach((student, idx) => {
+        connectStudentList.innerHTML += `<button type='button' class='list-group-item list-group-item-action' onclick="showConnectMessage('${student.replace(/'/g, '\'')}')">${student}</button>`;
+      });
+      connectModal.show();
+      // Ensure sidebar remains visible
+      sidebar.classList.remove('show');
+      mainContent.classList.remove('shifted');
+    });
+
+    window.showConnectMessage = function(studentName) {
+      connectSelectedStudentTitle.textContent = `Message to ${studentName}`;
+      connectMessage.value = '';
+      connectStudentListSection.style.display = 'none';
+      connectMessageSection.style.display = '';
+    }
+
+    window.backToConnectStudents = function() {
+      connectStudentListSection.style.display = '';
+      connectMessageSection.style.display = 'none';
+    }
+
+    connectForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      connectModal.hide();
+      alert('Message sent!');
+    });
+    // Profile Modal Logic
+    const profileModal = new bootstrap.Modal(document.getElementById('profileModal'));
+    const sidebarProfile = document.getElementById('sidebarProfile');
+    const profileForm = document.getElementById('profileForm');
+
+    sidebarProfile.addEventListener('click', function(e) {
+      e.preventDefault();
+      profileModal.show();
+      sidebar.classList.remove('show');
+      mainContent.classList.remove('shifted');
+    });
+
+    profileForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      profileModal.hide();
+      alert('Profile updated!');
+    });
+    // Results Entry Modal Logic
+    const resultsModal = new bootstrap.Modal(document.getElementById('resultsModal'));
+    const sidebarResults = document.getElementById('sidebarResults');
+    const resultsClassListSection = document.getElementById('resultsClassListSection');
+    const resultsClassList = document.getElementById('resultsClassList');
+    const resultsStudentListSection = document.getElementById('resultsStudentListSection');
+    const resultsSelectedClassTitle = document.getElementById('resultsSelectedClassTitle');
+    const resultsStudentList = document.getElementById('resultsStudentList');
+    const subjectMarksSection = document.getElementById('subjectMarksSection');
+    const selectedStudentTitle = document.getElementById('selectedStudentTitle');
+    const subjectMarksList = document.getElementById('subjectMarksList');
+    const marksForm = document.getElementById('marksForm');
+
+    // studentsByClass already declared below for attendance modal
+    // Example subjects per student      'Silvester Ssekidde', 'Brian Kyeyune', 'Cynthia Nanyonjo', 'David Kabuye',
+
+    const subjectsByStudent = {
+      'Emily Agasha': ['Math', 'English', 'Science'],
+      'Frank Mukasa': ['Math', 'History', 'ICT'],
+      'Grace Magezi': ['English', 'Science', 'Art'],
+      'Henry Ssebuufu': ['Math', 'ICT', 'Physical Ed.'],
+      'Jesca Nassaazi': ['English', 'Science', 'Music'],
+      'Rahmah Mayanja': ['Math', 'Geography', 'Drama'],
+      'Kelly Kato:' : ['Science', 'French', 'Math'],
+      'Lumu Liam George': ['English', 'Debate', 'ICT'],
+      'Barbra Kakande': ['Math', 'Science', 'Art'],
+      'Allan Okello': ['English', 'Physical Ed.', 'Math'],
+      'Olivia Mwesigwa': ['Science', 'History', 'English'],
+      'Magembe Paul': ['Math', 'ICT', 'Drama'],
+      'Mona Mutoni': ['English', 'Science', 'French'],
+      'Nate Ford': ['Math', 'Art', 'Music'],
+      'Olivia Nakiwala': ['Science', 'English', 'ICT'],
+      'Kyomuhendo John Francis': ['Math', 'Drama', 'History']
+    };
+
+    sidebarResults.addEventListener('click', function(e) {
+      e.preventDefault();
+      resultsClassListSection.style.display = '';
+      resultsStudentListSection.style.display = 'none';
+      subjectMarksSection.style.display = 'none';
+      resultsClassList.innerHTML = '';
+      Object.keys(studentsByClass).forEach(cls => {
+        resultsClassList.innerHTML += `<button type='button' class='list-group-item list-group-item-action' onclick="showResultsStudents('${cls}')">Class ${cls}</button>`;
+      });
+      resultsModal.show();
+      sidebar.classList.remove('show');
+      mainContent.classList.remove('shifted');
+    });
+
+    window.showResultsStudents = function(className) {
+      resultsSelectedClassTitle.textContent = `Select a Student from Class ${className}`;
+      resultsStudentList.innerHTML = '';
+      (studentsByClass[className] || []).forEach(student => {
+        resultsStudentList.innerHTML += `<button type='button' class='list-group-item list-group-item-action' onclick="showResultsSubjects('${student.replace(/'/g, '\'')}')">${student}</button>`;
+      });
+      resultsClassListSection.style.display = 'none';
+      resultsStudentListSection.style.display = '';
+      subjectMarksSection.style.display = 'none';
+      window._currentResultsClass = className;
+    }
+
+    window.showResultsSubjects = function(studentName) {
+      selectedStudentTitle.textContent = `Enter Marks for ${studentName}`;
+      subjectMarksList.innerHTML = '';
+      (subjectsByStudent[studentName] || []).forEach(subject => {
+        subjectMarksList.innerHTML += `
+          <label class='list-group-item d-flex align-items-center justify-content-between'>
+            <span>${subject}</span>
+            <input type='number' min='0' max='100' class='form-control w-25 ms-2' name='${subject}' placeholder='Mark'>
+          </label>
+        `;
+      });
+      resultsStudentListSection.style.display = 'none';
+      subjectMarksSection.style.display = '';
+      window._currentResultsStudent = studentName;
+    }
+
+    window.backToResultsClasses = function() {
+      resultsClassListSection.style.display = '';
+      resultsStudentListSection.style.display = 'none';
+      subjectMarksSection.style.display = 'none';
+    }
+
+    window.backToResultsStudents = function() {
+      resultsClassListSection.style.display = 'none';
+      resultsStudentListSection.style.display = '';
+      subjectMarksSection.style.display = 'none';
+    }
+
+    marksForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      resultsModal.hide();
+      alert('Marks submitted!');
+    });
+    // Attendance Modal Logic
+    const attendanceModal = new bootstrap.Modal(document.getElementById('attendanceModal'));
+    const classListSection = document.getElementById('classListSection');
+    const studentListSection = document.getElementById('studentListSection');
+    const studentList = document.getElementById('studentList');
+    const selectedClassTitle = document.getElementById('selectedClassTitle');
+    const attendanceForm = document.getElementById('attendanceForm');
+
+    // Example students per class
+    const studentsByClass = {
+      '7A': ['Silvester Ssekidde', 'Brian Kyeyune', 'Cynthia Nanyonjo', 'David Kabuye'],
+      '8B': ['Emily Agasha', 'Frank Mukasa', 'Grace Magezi', 'Henry Ssebuufu'],
+      '9C': ['Jesca Nassaazi', 'Rahmah Mayanja', 'Kelly Kato', 'Lumu Liam George'],
+      '10D': ['Barbra Kakande', 'Allan Okello', 'Olivia Mwesigwa', 'Magembe Paul']
+    };
+  
+    const sidebarAttendance = document.getElementById('sidebarAttendance');
+    sidebarAttendance.addEventListener('click', function(e) {
+      e.preventDefault();
+      classListSection.style.display = '';
+      studentListSection.style.display = 'none';
+      attendanceModal.show();
+      sidebar.classList.remove('show');
+      mainContent.classList.remove('shifted');
+    });
+
+    window.showStudents = function(className) {
+      selectedClassTitle.textContent = `Mark Attendance for Class ${className}`;
+      studentList.innerHTML = '';
+      studentsByClass[className].forEach((student, idx) => {
+        const id = `student_${idx}`;
+        studentList.innerHTML += `
+          <label class='list-group-item d-flex align-items-center'>
+            <input type='checkbox' class='form-check-input me-2' name='present' value='${student}' id='${id}'>
+            <span>${student}</span>
+          </label>
+        `;
+      });
+      classListSection.style.display = 'none';
+      studentListSection.style.display = '';
+    }
+
+    window.backToClasses = function() {
+      classListSection.style.display = '';
+      studentListSection.style.display = 'none';
+    }
+
+    attendanceForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      attendanceModal.hide();
+      alert('Attendance submitted!');
+    });
+    const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const mainContent = document.getElementById('mainContent');
+
+    sidebarToggle.addEventListener('click', function () {
+      if (window.innerWidth <= 991.98) {
+        sidebar.classList.toggle('show');
+        mainContent.classList.toggle('shifted');
+      } else {
+        sidebar.classList.toggle('collapsed');
+        mainContent.classList.toggle('collapsed');
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (
+        window.innerWidth <= 991.98 &&
+        !sidebar.contains(e.target) &&
+        !sidebarToggle.contains(e.target)
+      ) {
+        sidebar.classList.remove('show');
+        mainContent.classList.remove('shifted');
+      }
+    });
+    // Logout Modal Logic (no header)
+    const logoutModal = new bootstrap.Modal(document.getElementById('logoutModal'));
+    const sidebarLogout = document.getElementById('sidebarLogout');
+    const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
+
+    sidebarLogout.addEventListener('click', function(e) {
+      e.preventDefault();
+      logoutModal.show();
+      sidebar.classList.remove('show');
+      mainContent.classList.remove('shifted');
+    });
+
+    confirmLogoutBtn.addEventListener('click', function() {
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

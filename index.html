@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Spring Field School | School Management Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root {
+      --primary: #22c55e;
+      --secondary: #fde047;
+      --primary-dark: #15803d;
+      --secondary-dark: #facc15;
+      --bg: #f7fee7;
+    }
+    body {
+      background: linear-gradient(135deg, rgba(34,197,94,0.13) 0%, rgba(253,224,71,0.13) 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    .navbar {
+      background: var(--secondary);
+      box-shadow: 0 2px 8px rgba(34,197,94,0.08);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--primary-dark) !important;
+      letter-spacing: 1px;
+    }
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin-right: 1rem;
+      transition: color 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--primary-dark) !important;
+    }
+    .btn-green {
+       color: var(--primary-dark);
+      background: var(--secondary);
+      
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-green:hover {
+      background: var(--primary);
+     color: #fff;
+    }
+
+     .btn-green2 {
+        background: var(--primary);
+     color: #fff;
+      
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-green2:hover {
+      color: var(--primary-dark);
+      background: var(--secondary);
+     
+    }
+/*form buttons*/
+      .btn-green22 {
+      background: #1e8e47;
+     color: #fff;      
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-green22:hover {
+      color: var(--bg);
+     transform: scale(1.008);
+     background: var(--primary);
+    }
+    .hero-section {
+      background: rgba(255,255,255,0.93);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(34,197,94,0.08);
+      padding: 3rem 2rem 2rem 2rem;
+      margin-top: 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      animation: fadeInUp 1s;
+    }
+    .hero-img {
+      flex: 1 1 320px;
+      min-width: 220px;
+      text-align: center;
+    }
+    .hero-img img {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      box-shadow: 0 4px 24px rgba(34,197,94,0.13);
+      animation: float 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      to { transform: translateY(-18px);}
+    }
+    .hero-content {
+      flex: 2 1 320px;
+    }
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.7rem;
+    }
+    .hero-desc {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: #334155;
+    }
+    .dashboard-section {
+      margin-bottom: 2.5rem;
+    }
+    .dashboard-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .dashboard-card {
+      border-radius: 16px;
+      box-shadow: 0 2px 12px rgba(34,197,94,0.10);
+      background: rgba(253,224,71,0.13);
+      transition: transform 0.2s, box-shadow 0.2s;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s;
+    }
+    .dashboard-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 8px 24px rgba(34,197,94,0.13);
+      background: rgba(34,197,94,0.13);
+    }
+    .dashboard-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 2px solid var(--primary);
+    }
+    .dashboard-card-body {
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .dashboard-card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+    .dashboard-card-link {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .dashboard-card-link:hover {
+      color: var(--secondary-dark);
+      text-decoration: none;
+    }
+    .feature-section {
+      background: rgba(255,255,255,0.93);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px rgba(253,224,71,0.08);
+      padding: 2.5rem 1.5rem;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp 1s;
+    }
+    .feature-title {
+      color: var(--primary-dark);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .feature-box {
+      text-align: center;
+      padding: 1.2rem 0.7rem;
+      border-radius: 12px;
+      background: rgba(34,197,94,0.08);
+      margin-bottom: 1.5rem;
+      transition: background 0.2s;
+    }
+    .feature-box:hover {
+      background: rgba(253,224,71,0.18);
+    }
+    .feature-icon {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 0.7rem;
+    }
+    .feature-name {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+    .feature-desc {
+      color: #555;
+      font-size: 1rem;
+    }
+    .footer {
+      background: var(--secondary);
+      color: #222;
+      padding: 1.5rem 0 0.5rem 0;
+      text-align: center;
+      border-radius: 18px 18px 0 0;
+      margin-top: 2rem;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px);}
+      to { opacity: 1; transform: none;}
+    }
+    @media (max-width: 900px) {
+      .hero-section { flex-direction: column; text-align: center; }
+      .hero-img { margin-bottom: 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .hero-section, .feature-section { padding: 1.2rem 0.5rem; }
+      .dashboard-card img { height: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Spring Field School</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#about">About School</a></li>
+          <li class="nav-item"><a class="nav-link" href="#vision">Vision and Mission</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dashboards">Dashboards</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item">
+            <button class="btn btn-green me-2" id="studentLoginBtn"><i class="fa fa-user-graduate"></i> Student Login</button>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-green" id="adminLoginBtn"><i class="fa fa-user-shield"></i> Admin Login</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+   <!-- Hero Section -->
+  <section class="hero-section container">
+    <div class="hero-content">
+      <div class="hero-title">Welcome <span style="color:var(--secondary-dark)">To Spring Field school Management</span> Dashboard by Arthuristic visions.</div>
+      <div class="hero-desc">
+                   Spring Field School is dedicated to providing a nurturing environment for academic excellence and holistic development. Our experienced staff and modern facilities ensure every student thrives.
+      </div>
+      <div>
+        <button class="btn btn-green2 me-2" id="heroStudentLogin"><i class="fa fa-user-graduate"></i> Student Login</button>
+        <button class="btn btn-green2" id="heroAdminLogin"><i class="fa fa-user-shield"></i> Admin Login</button>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="student.jpg" alt="School Dashboard">
+    </div>
+  </section>
+   <!-- About School Section -->
+  <section class="feature-section container" id="about">
+    <div class="feature-title">About Spring Field School</div>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="feature-box">
+          <div class="feature-desc">
+            Spring Field School is dedicated to providing a nurturing environment for academic excellence and holistic development. Our experienced staff and modern facilities ensure every student thrives.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Vision and Mission Section -->
+  <section class="feature-section container" id="vision">
+    <div class="feature-title">Vision and Mission</div>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="feature-box">
+          <div class="feature-name">Our Vision</div>
+          <div class="feature-desc">
+            To be a leading institution recognized for inspiring and empowering students to achieve their full potential.
+          </div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-name">Our Mission</div>
+          <div class="feature-desc">
+            To provide quality education, foster creativity, and promote values that prepare students for lifelong success and responsible citizenship.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Dashboards Section -->
+  <section class="dashboard-section container" id="dashboards">
+    <div class="dashboard-title">Beautiful Dashboard Layouts <span style="color:var(--secondary-dark)">To Get You Started</span></div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <a href="admin-dashboard.html" class="dashboard-card-link">
+          <div class="dashboard-card h-100">
+            <img src="admin.png" alt="Admin Dashboard">
+            <div class="dashboard-card-body">
+              <div class="dashboard-card-title">Admin Dashboard</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="student.html" class="dashboard-card-link">
+          <div class="dashboard-card h-100">
+            <img src="students.png" alt="Student Dashboard">
+            <div class="dashboard-card-body">
+              <div class="dashboard-card-title">Student Dashboard</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="parents.html" class="dashboard-card-link">
+          <div class="dashboard-card h-100">
+            <img src="parents.png" alt="Parent Dashboard">
+            <div class="dashboard-card-body">
+             <div class="dashboard-card-title">Parent Dashboard</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <a href="teachers.html" class="dashboard-card-link">
+          <div class="dashboard-card h-100">
+            <img src="teacher.png" alt="Teacher Dashboard">
+            <div class="dashboard-card-body">
+            <div class="dashboard-card-title">Teacher Dashboard</div>            
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- Features Section -->
+  <section class="feature-section container" id="features">
+    <div class="feature-title">Website Core <span style="color:var(--secondary-dark)">Features</span></div>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa fa-code"></i></div>
+          <div class="feature-name">Clean Coding</div>
+          <div class="feature-desc">Pixel perfect, well organised code for easy compatibility.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa fa-mobile-alt"></i></div>
+          <div class="feature-name">Fully Responsive</div>
+          <div class="feature-desc">Looks great on all devices, from desktop to mobile.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa fa-bolt"></i></div>
+          <div class="feature-name">Fast & Lightweight</div>
+          <div class="feature-desc">Optimized for speed and performance, it's worth a try.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa fa-paint-brush"></i></div>
+          <div class="feature-name">Modern Design</div>
+          <div class="feature-desc">Trendy, professional look with green/yellow palette.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa fa-cogs"></i></div>
+          <div class="feature-name">Easy to Customize</div>
+          <div class="feature-desc">Built with Bootstrap 5 and FontAwesome so its light weight.</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box">
+          <div class="feature-icon"><i class="fa fa-users"></i></div>
+          <div class="feature-name">Multi-User Support</div>
+          <div class="feature-desc">Dashboards for Admin, Student, Parent, and Teacher.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Contact Section -->
+  <section class="container" id="contact">
+    <div class="feature-title">Contact Us</div>
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="feature-box">
+          <div class="feature-name">Email</div>
+          <div class="feature-desc"><a href="mailto:www.arthurshon@gmail.com" class="dashboard-card-link">www.arthurshon@gmail.com</a></div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-name">Phone</div>
+          <div class="feature-desc"><a href="tel:+256-745-652-778" class="dashboard-card-link">+256-745-652-778</a></div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-name">Address</div>
+          <div class="feature-desc">Kyengera @ Total-petro-station, Arthuristic Visions.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer class="footer">
+    <div>
+      &copy;2025@rtyqueen.ug All Rights Reserved.
+    </div>
+    <div style="font-size:0.95em; margin-top:0.5em;">
+      Designed by <a href="www.arthurshon@gmail.com" style="color:var(--primary-dark);font-weight:600;">@rtyqueen.ug</a>
+    </div>
+  </footer>
+  <!-- Student Login Modal -->
+  <div class="modal fade" id="studentLoginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Student Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="studentLoginForm">
+          <div class="mb-3">
+            <label for="studentId" class="form-label">Student ID</label>
+            <input type="text" class="form-control" id="studentId" required>
+          </div>
+          <div class="mb-3">
+            <label for="studentPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="studentPassword" required>
+          </div>
+          <button type="submit" class="btn btn-green22 w-100">Log In</button>
+          <div id="studentLoginMsg" class="mt-3 text-danger text-center" style="display:none;"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- Admin Login Modal -->
+  <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Admin Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="adminLoginForm">
+          <div class="mb-3">
+            <label for="adminemail" class="form-label">E-mail</label>
+            <input type="email" class="form-control" id="adminemail" required>
+          </div>
+          <div class="mb-3">
+            <label for="adminPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="adminPassword" required>
+          </div>
+          <button type="submit" class="btn btn-green22 w-100">Log In</button>
+          <div id="adminLoginMsg" class="mt-3 text-danger text-center" style="display:none;"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Show Student Login Modal
+    function showStudentLogin() {
+      document.getElementById('studentLoginForm').reset();
+      document.getElementById('studentLoginMsg').style.display = 'none';
+      new bootstrap.Modal(document.getElementById('studentLoginModal')).show();
+    }
+    // Show Admin Login Modal
+    function showAdminLogin() {
+      document.getElementById('adminLoginForm').reset();
+      document.getElementById('adminLoginMsg').style.display = 'none';
+      new bootstrap.Modal(document.getElementById('adminLoginModal')).show();
+    }
+    document.getElementById('studentLoginBtn').onclick = showStudentLogin;
+    document.getElementById('adminLoginBtn').onclick = showAdminLogin;
+    document.getElementById('heroStudentLogin').onclick = showStudentLogin;
+    document.getElementById('heroAdminLogin').onclick = showAdminLogin;
+
+    // Student Login Form Handler
+    document.getElementById('studentLoginForm').onsubmit = function(e) {
+      e.preventDefault();
+      const id = document.getElementById('studentId').value.trim();
+      const pw = document.getElementById('studentPassword').value.trim();
+      const msg = document.getElementById('studentLoginMsg');
+      if (id && pw) {
+        msg.style.display = 'none';
+        bootstrap.Modal.getInstance(document.getElementById('studentLoginModal')).hide();
+        alert('Student login successful! (Demo only)');
+      } else {
+        msg.textContent = 'Please enter valid credentials.';
+        msg.style.display = 'block';
+      }
+    };
+    // Admin Login Form Handler
+    document.getElementById('adminLoginForm').onsubmit = function(e) {
+      e.preventDefault();
+      const id = document.getElementById('adminemail').value.trim();
+      const pw = document.getElementById('adminPassword').value.trim();
+      const msg = document.getElementById('adminLoginMsg');
+      if (id && pw) {
+        msg.style.display = 'none';
+        bootstrap.Modal.getInstance(document.getElementById('adminLoginModal')).hide();
+        alert('Admin login successful! (Demo only)');
+      } else {
+        msg.textContent = 'Please enter valid credentials.';
+        msg.style.display = 'block';
+      }
+    };
+    // Smooth scroll for nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.onclick = function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+        }
+      };
+    });
+  </script>
+</body>
+</html>
